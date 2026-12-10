@@ -1,0 +1,48 @@
+# Exam profile for the sample subject. Copy this file for your own course.
+title: Introductory Statistics (sample)
+
+# Characters allowed in each answer box. Model answers must fit it.
+answer_chars: 500
+
+# Timed mock: minutes and the question-type mix.
+mock:
+  minutes: 20
+  mix:
+    tfu: 3
+    quote: 4
+    essay: 1
+    calc: 2
+
+# Items per drill session (due reviews first, then unseen items).
+drill_size: 5
+
+# Topics, with weights used when drawing mocks and generating items.
+topics:
+  - id: sampling
+    name: Sampling
+    weight: 1
+  - id: bias
+    name: Bias
+    weight: 1
+  - id: confidence-intervals
+    name: Confidence intervals
+    weight: 1.5
+  - id: hypothesis-tests
+    name: Hypothesis tests
+    weight: 1.5
+  - id: correlation
+    name: Correlation and causation
+    weight: 1
+  - id: base-rates
+    name: Base rates
+    weight: 1
+
+# What `npx gym generate` writes per run, by type, and any extra guidance.
+generate:
+  per_type:
+    tfu: 12
+    quote: 11
+    essay: 7
+    calc: 10
+  guidance: |
+    Prefer questions that test a misconception from the notes over recall of definitions.

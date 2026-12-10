@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+.data/
+*.db
+*.db-wal
+*.db-shm
+.env
+.env.*
+!.env.example
+next-env.d.ts
+*.tsbuildinfo
+.DS_Store
+sample/**/bank/_rejected-*.json

@@ -1,0 +1,202 @@
+{
+  "schema": 1,
+  "items": [
+    {
+      "id": "quote.bias.1",
+      "type": "quote",
+      "topic": "bias",
+      "excerptLabel": "fictional excerpt",
+      "excerpt": "The Thistlewick Herald ran a poll on its website last week, and 12,000 readers voted. Seventy-one percent want the town library's opening hours cut. \"With a sample this large, the result is beyond doubt,\" said the paper's editor, Dana Quillfeather.",
+      "stem": "Is the editor right that the size of the poll makes the result beyond doubt?",
+      "verdict": "F",
+      "model": "False. The poll is a voluntary response sample: readers chose to vote, and people with strong views, or who rarely use the library, are more likely to. That is bias, a systematic error that a larger sample does not shrink; 12,000 votes give a precise estimate of what self-selected website readers think, not the town.",
+      "points": [
+        "Verdict: false",
+        "Names voluntary response (self-selection) bias",
+        "Website readers who vote are not a random sample of the town",
+        "Sample size reduces chance error, not bias",
+        "Conclusion: precise but possibly wrong for the town"
+      ],
+      "source": "notes.md#bias"
+    },
+    {
+      "id": "quote.bias.2",
+      "type": "quote",
+      "topic": "bias",
+      "excerptLabel": "fictional excerpt",
+      "excerpt": "Marrowby Business Review: \"We studied 50 companies that have lasted more than 30 years. Every one of them had a founder who took big early risks. The lesson for founders is clear: taking big risks is the key to lasting success.\"",
+      "stem": "Assess the lesson the article draws.",
+      "verdict": "F",
+      "model": "False as stated. The study looks only at companies that survived, so it is survivorship bias: firms whose founders also took big risks and then failed are missing. We would need survival rates for risk-takers and non-risk-takers, failures included, to tell whether risk-taking helps or is just common among founders.",
+      "points": [
+        "Verdict: the lesson does not follow",
+        "Names survivorship bias",
+        "Firms that took big risks and failed are excluded",
+        "Need to compare survival rates among risk-takers and non-risk-takers, including failures"
+      ],
+      "source": "notes.md#bias"
+    },
+    {
+      "id": "quote.sampling.1",
+      "type": "quote",
+      "topic": "sampling",
+      "excerptLabel": "fictional excerpt",
+      "excerpt": "Glimmerton Gazette: \"The council's random survey of 200 residents found that 60% support the new bus route. But council member Rowan Pikestaff dismissed it: 'Two hundred people out of 80,000 is a quarter of one percent. A sample that small cannot tell us anything.'\"",
+      "stem": "Is the council member right that the sample cannot tell us anything?",
+      "verdict": "F",
+      "model": "False. For a large population, precision depends on the sample size, not on the share sampled. Because it was random, the sample of 200 is informative: the standard error is about √(0.6 × 0.4/200) ≈ 3.5 points, so a 95% interval of about 53% to 67%. Imprecise, but it excludes 50%, so the data point to majority support.",
+      "points": [
+        "Verdict: false",
+        "Precision depends on n, not the sampling fraction",
+        "Random selection makes the sample informative",
+        "Computes or estimates the margin of error (about ±7 points)",
+        "Concludes the result is imprecise but still informative"
+      ],
+      "source": "notes.md#sampling"
+    },
+    {
+      "id": "quote.ci.1",
+      "type": "quote",
+      "topic": "confidence-intervals",
+      "excerptLabel": "fictional excerpt",
+      "excerpt": "Brookmere Courier: \"Our latest poll puts support for the new park at 52%, with a margin of error of 3 points (95% confidence). That means the true level of support cannot be below 49%, so the park has majority backing.\"",
+      "stem": "Assess the article's reading of the margin of error.",
+      "verdict": "F",
+      "model": "False. Even at face value the interval runs from 49% to 55%, which includes values below 50%, so the poll does not establish a majority. Nor is the interval a guarantee: the method misses the truth in about 5% of samples, and the margin covers sampling variability only, not bias from who answered.",
+      "points": [
+        "Verdict: false",
+        "The interval (49-55%) includes values below 50%, so a majority is not established",
+        "The interval is not a guarantee: the method misses in about 5% of samples",
+        "The margin of error ignores bias (nonresponse, wording)"
+      ],
+      "source": "notes.md#confidence-intervals"
+    },
+    {
+      "id": "quote.tests.1",
+      "type": "quote",
+      "topic": "hypothesis-tests",
+      "excerptLabel": "fictional excerpt",
+      "excerpt": "From a product newsletter: \"In a trial with 2 million users, our new button raised the click rate from 10.00% to 10.20%, a statistically significant change (p < 0.001). This is a breakthrough for engagement.\"",
+      "stem": "Is the change a breakthrough?",
+      "verdict": "F",
+      "model": "False. With 2 million users the standard error is tiny, so even a 0.2-point change gives a very small p-value. Significance says the change is unlikely to be chance alone, not that it is large: about 2 extra clicks per 1,000 users may matter little. The effect size, with its confidence interval, is what decides whether this is a breakthrough.",
+      "points": [
+        "Verdict: false",
+        "A huge sample makes small effects statistically significant",
+        "Statistical significance is not practical significance",
+        "The effect is small (0.2 points, about 2 per 1,000 users)",
+        "Should report the effect size with a confidence interval"
+      ],
+      "source": "notes.md#hypothesis-tests"
+    },
+    {
+      "id": "quote.tests.2",
+      "type": "quote",
+      "topic": "hypothesis-tests",
+      "excerptLabel": "fictional excerpt",
+      "excerpt": "Fernhollow Wellness Blog: \"Researchers compared 40 foods against 10 health outcomes. Their standout finding: eating blueberries was significantly linked to better sleep (p = 0.04). Time to stock up!\"",
+      "stem": "Is the excerpt right to treat the blueberry finding as reliable?",
+      "model": "False. The researchers ran about 400 comparisons; at α = 0.05, about 20 would look significant by chance even if no food mattered. Reporting the one that came up, with p = 0.04, just under the cutoff, is the multiple-comparisons problem. It needs a fresh test of that one hypothesis, ideally in a randomized trial.",
+      "points": [
+        "Verdict: false (weak evidence)",
+        "Many comparisons (about 400) were made",
+        "About 5% (about 20) would be significant by chance alone",
+        "Picking the significant one is the multiple-comparisons problem (p-hacking)",
+        "Needs replication of that single hypothesis, ideally randomized"
+      ],
+      "source": "notes.md#hypothesis-tests",
+      "verdict": "F"
+    },
+    {
+      "id": "quote.tests.3",
+      "type": "quote",
+      "topic": "hypothesis-tests",
+      "excerptLabel": "fictional excerpt",
+      "excerpt": "Quillfield Sports Digest: \"Athletes on the new training plan cut their average sprint time by 0.2 seconds (95% confidence interval: -0.1 to 0.5 seconds). The plan clearly works.\"",
+      "stem": "Does the evidence show the plan clearly works?",
+      "verdict": "F",
+      "model": "False. The 95% interval runs from -0.1 to 0.5 seconds and includes zero, so a two-sided test at the 5% level would not reject \"no effect\": the data are consistent with no improvement, or even a slight slowdown. Not significant is not proof of no effect either; the study is too imprecise to say.",
+      "points": [
+        "Verdict: false",
+        "The interval includes zero",
+        "So the result is not significant at the 5% level (links interval and test)",
+        "Data are consistent with no effect or a small negative effect",
+        "But this is not proof the plan fails: the estimate is imprecise"
+      ],
+      "source": "notes.md#hypothesis-tests"
+    },
+    {
+      "id": "quote.correlation.1",
+      "type": "quote",
+      "topic": "correlation",
+      "excerptLabel": "fictional excerpt",
+      "excerpt": "Pinecrest Weekly: \"A survey of 3,000 students found those who eat breakfast score 8 points higher on exams than those who skip it. Schools should serve free breakfast to raise exam scores.\"",
+      "stem": "Does the survey support the policy conclusion?",
+      "verdict": "U",
+      "alsoAccept": "F",
+      "model": "Uncertain. This is an observational study: students choose whether to eat breakfast, so the gap may come from a confounder such as family income or routine, which affects both breakfast and scores. The survey cannot show that serving breakfast would raise scores; a randomized trial could.",
+      "points": [
+        "Verdict: uncertain (does not establish the causal claim)",
+        "Observational: students choose breakfast themselves",
+        "Names a plausible confounder (income, routine, sleep)",
+        "Confounder affects both breakfast and scores",
+        "A randomized experiment would test the policy"
+      ],
+      "source": "notes.md#correlation-and-causation"
+    },
+    {
+      "id": "quote.correlation.2",
+      "type": "quote",
+      "topic": "correlation",
+      "excerptLabel": "fictional excerpt",
+      "excerpt": "The Quillfield Ledger: \"Across 31 regions, coffee consumption per person is strongly correlated with patents filed per person (r = 0.74). The message is simple: drinking coffee makes people more inventive.\"",
+      "stem": "Assess the article's conclusion.",
+      "verdict": "F",
+      "model": "False. The correlation is between regional averages, so concluding anything about individuals is the ecological fallacy, and group-level correlations are usually much stronger than individual ones because averaging removes individual variation. Wealth is a likely confounder: richer regions buy more coffee and fund more research.",
+      "points": [
+        "Verdict: false",
+        "Regional averages cannot show individual effects (ecological fallacy)",
+        "Aggregated correlations are usually inflated relative to individuals",
+        "Names a confounder such as regional wealth",
+        "Correlation alone does not establish causation"
+      ],
+      "source": "notes.md#correlation-and-causation"
+    },
+    {
+      "id": "quote.base-rates.1",
+      "type": "quote",
+      "topic": "base-rates",
+      "excerptLabel": "fictional excerpt",
+      "excerpt": "Oakhollow Evening Post: \"The new airport scanner is 99% accurate: it flags 99% of bags with banned items and clears 99% of clean bags. So a passenger whose bag it flags is 99% likely to be carrying something banned.\"",
+      "stem": "Is the last sentence right?",
+      "verdict": "F",
+      "model": "False. It confuses P(flag | banned item) with P(banned item | flag). Banned items are rare, so the 1% of clean bags that are flagged vastly outnumber the true catches: if 1 bag in 10,000 holds one, a million bags give about 99 true flags and 10,000 false ones, so a flag means under a 1% chance.",
+      "points": [
+        "Verdict: false",
+        "Confuses the inverse: P(flag | item) vs P(item | flag)",
+        "The base rate of banned items is very low",
+        "False positives from clean bags outnumber true positives",
+        "Shows with numbers or natural frequencies that the PPV is small"
+      ],
+      "source": "notes.md#base-rates",
+      "alsoAccept": "U"
+    },
+    {
+      "id": "quote.base-rates.2",
+      "type": "quote",
+      "topic": "base-rates",
+      "excerptLabel": "fictional excerpt",
+      "excerpt": "From a clinic newsletter: \"Our screening test gives many false positives, so anyone who tests positive is offered a second, independent test. Frankly, re-testing adds nothing: if the first test is unreliable, a second one will be too.\"",
+      "stem": "Is re-testing positives pointless?",
+      "verdict": "F",
+      "model": "False. Re-testing works through the base rate. Among people who tested positive once, the condition is far more common than in the general population, so the second test starts from a higher base rate and its positives are much more likely to be true. An independent test applied to a richer group raises the PPV.",
+      "points": [
+        "Verdict: false",
+        "The first positive raises the base rate in the re-tested group",
+        "Higher base rate means higher PPV for the second test",
+        "The second test must be independent of the first"
+      ],
+      "source": "notes.md#base-rates"
+    }
+  ]
+}

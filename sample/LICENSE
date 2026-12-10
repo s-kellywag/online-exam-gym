@@ -1,0 +1,13 @@
+The sample content in this folder (sample/statistics: notes.md, exam.yaml and bank/*.json)
+was written from scratch for this project and is licensed under the Creative Commons
+Attribution 4.0 International License (CC BY 4.0).
+
+Copyright (c) 2026 Sally Kellaway
+
+You may share and adapt it for any purpose, including commercially, as long as you give
+appropriate credit ("Online Exam Gym sample content"), link to the license, and say
+whether you made changes.
+
+License text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+The code in the rest of the repository is under the MIT License (see ../LICENSE).

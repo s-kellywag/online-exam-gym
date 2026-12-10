@@ -1,0 +1,187 @@
+{
+  "schema": 1,
+  "items": [
+    {
+      "id": "tfu.sampling.1",
+      "type": "tfu",
+      "topic": "sampling",
+      "stem": "A random sample of 1,000 adults is far less reliable for estimating a share in a country of 300 million than in a city of 3 million.",
+      "verdict": "F",
+      "model": "False. When the population is much larger than the sample, the standard error of a sample proportion is √(p(1 − p)/n): it depends on the sample size, not on the population size or the sampling fraction. A random sample of 1,000 gives about the same precision (roughly ±3 points at 95%) in both places.",
+      "points": [
+        "Verdict: false",
+        "Precision depends on the sample size n, not the population size",
+        "The standard error formula has n but no population size (for large populations)",
+        "Both samples give about the same margin of error"
+      ],
+      "source": "notes.md#sampling"
+    },
+    {
+      "id": "tfu.sampling.2",
+      "type": "tfu",
+      "topic": "sampling",
+      "stem": "Doubling the sample size halves the standard error of a sample mean.",
+      "verdict": "F",
+      "model": "False. The standard error is σ/√n, so it shrinks with the square root of n. Doubling n divides the standard error by √2, cutting it by about 29%; halving it takes four times the sample.",
+      "points": [
+        "Verdict: false",
+        "Standard error = σ/√n",
+        "Doubling n divides the standard error by √2 (about 29% smaller)",
+        "Halving it needs four times as many observations"
+      ],
+      "source": "notes.md#sampling"
+    },
+    {
+      "id": "tfu.bias.1",
+      "type": "tfu",
+      "topic": "bias",
+      "stem": "Increasing a voluntary online poll from 5,000 to 50,000 responses reduces its bias.",
+      "verdict": "F",
+      "model": "False. Bias is a systematic error built into how respondents enter the sample; here, people with strong opinions choose to answer. More responses shrink sampling variability but repeat the same self-selection, so the larger poll gives a more precise estimate of the wrong number.",
+      "points": [
+        "Verdict: false",
+        "Names voluntary response (self-selection) bias",
+        "A larger sample reduces sampling variability, not bias",
+        "Result: a precise estimate of the wrong value"
+      ],
+      "source": "notes.md#bias"
+    },
+    {
+      "id": "tfu.bias.2",
+      "type": "tfu",
+      "topic": "bias",
+      "stem": "A survey with a 30% response rate is biased.",
+      "verdict": "U",
+      "model": "Uncertain. A low response rate is a warning sign, not proof. Nonresponse creates bias only if whether people respond is related to the answer being measured; if busy people skip a survey about free time, it is biased, but if responding is unrelated to the question, the 30% can still represent the population.",
+      "points": [
+        "Verdict: uncertain",
+        "Bias arises only if responding is related to the answer",
+        "A low response rate is a warning sign, not proof",
+        "Gives an example or condition where it would bias the result"
+      ],
+      "source": "notes.md#bias"
+    },
+    {
+      "id": "tfu.ci.1",
+      "type": "tfu",
+      "topic": "confidence-intervals",
+      "stem": "A 95% confidence interval for the mean commute of 31 to 33 minutes means that 95% of commuters travel between 31 and 33 minutes.",
+      "verdict": "F",
+      "model": "False. The interval estimates the population mean, not where individual commutes fall. Individual commutes vary far more than the mean of a sample does (the standard error is s/√n), so most commuters can lie well outside 31 to 33 minutes; 95% describes how often the method captures the true mean.",
+      "points": [
+        "Verdict: false",
+        "The interval is about the mean, not individual observations",
+        "Individuals vary much more than the sample mean (standard error s/√n)",
+        "95% refers to how often the method captures the true mean"
+      ],
+      "source": "notes.md#confidence-intervals"
+    },
+    {
+      "id": "tfu.ci.2",
+      "type": "tfu",
+      "topic": "confidence-intervals",
+      "stem": "With the same data, moving from a 95% to a 99% confidence level narrows the interval.",
+      "verdict": "F",
+      "model": "False. More confidence needs a larger critical value (about 2.58 instead of 1.96), and the margin of error is critical value × standard error. With the same data the 99% interval is wider: you buy confidence with precision.",
+      "points": [
+        "Verdict: false",
+        "Critical value rises from about 1.96 to 2.58",
+        "Margin of error = critical value × standard error, so it widens",
+        "Trade-off: more confidence, less precision"
+      ],
+      "source": "notes.md#confidence-intervals"
+    },
+    {
+      "id": "tfu.tests.1",
+      "type": "tfu",
+      "topic": "hypothesis-tests",
+      "stem": "A p-value of 0.03 means there is a 3% chance that the null hypothesis is true.",
+      "verdict": "F",
+      "model": "False. The p-value is computed assuming the null is true: it is the probability of data at least as extreme as those observed, given H₀. It says how surprising the data are under H₀, not how likely H₀ is given the data; that would need a prior, as in Bayes' rule.",
+      "points": [
+        "Verdict: false",
+        "p-value = P(data at least this extreme | H₀ true)",
+        "It is not P(H₀ true | data): the conditional is reversed",
+        "The probability of H₀ would need more information, such as a prior"
+      ],
+      "source": "notes.md#hypothesis-tests"
+    },
+    {
+      "id": "tfu.tests.2",
+      "type": "tfu",
+      "topic": "hypothesis-tests",
+      "stem": "A study that fails to reject the null hypothesis has shown that the treatment has no effect.",
+      "verdict": "F",
+      "model": "False. Failing to reject means the data were not surprising enough under H₀, not that H₀ is true. A small or noisy study has low power and can easily miss a real effect; absence of evidence is not evidence of absence. The confidence interval shows which effect sizes remain plausible.",
+      "points": [
+        "Verdict: false",
+        "Fail to reject is not the same as accept",
+        "Low power (small or noisy samples) can miss a real effect",
+        "The confidence interval shows plausible effect sizes, which may include sizable effects"
+      ],
+      "source": "notes.md#hypothesis-tests"
+    },
+    {
+      "id": "tfu.correlation.1",
+      "type": "tfu",
+      "topic": "correlation",
+      "stem": "A correlation of r = 0 between two variables means they are unrelated.",
+      "verdict": "F",
+      "alsoAccept": "U",
+      "model": "False. r measures only linear association. Two variables can have a strong curved relationship, such as a U shape, and still give r close to 0, so r = 0 rules out a straight-line relationship, not every relationship.",
+      "points": [
+        "Verdict: false",
+        "r measures only linear association",
+        "A strong curved relationship can give r near 0",
+        "r = 0 rules out a linear relationship only"
+      ],
+      "source": "notes.md#correlation-and-causation"
+    },
+    {
+      "id": "tfu.correlation.2",
+      "type": "tfu",
+      "topic": "correlation",
+      "stem": "Cities with more police officers have more crime, so adding police officers increases crime.",
+      "verdict": "U",
+      "alsoAccept": "F",
+      "model": "Uncertain. The correlation cannot tell us the direction of causation. The more likely story is reverse causation: cities with more crime hire more police. Size of the city could also confound both. Only an experiment or a design that isolates changes in policing could test the claim.",
+      "points": [
+        "Verdict: uncertain (the data cannot support the causal claim)",
+        "Names reverse causation: crime brings police",
+        "Mentions a possible confounder (for example, city size)",
+        "Testing it needs a design that isolates the effect of police, ideally randomized"
+      ],
+      "source": "notes.md#correlation-and-causation"
+    },
+    {
+      "id": "tfu.base-rates.1",
+      "type": "tfu",
+      "topic": "base-rates",
+      "stem": "If a test has 99% specificity, a positive result means the person almost certainly has the condition.",
+      "verdict": "U",
+      "model": "Uncertain. The chance that a positive is a true case, the positive predictive value, depends on the base rate as well as the test. If the condition is rare, the 1% of healthy people flagged can outnumber the true cases, so most positives would be false; if it is common, a positive is likely real.",
+      "points": [
+        "Verdict: uncertain",
+        "The relevant quantity is the positive predictive value, P(condition | positive)",
+        "PPV depends on the base rate, not only on specificity",
+        "When the condition is rare, false positives can outnumber true positives"
+      ],
+      "source": "notes.md#base-rates"
+    },
+    {
+      "id": "tfu.base-rates.2",
+      "type": "tfu",
+      "topic": "base-rates",
+      "stem": "For the same test, the positive predictive value is higher where the condition is more common.",
+      "verdict": "T",
+      "model": "True. With fixed sensitivity and specificity, a higher base rate means more true cases to catch and fewer healthy people to flag falsely, so a larger share of positives are real. In the notes' example, raising the base rate from 1% to 20% lifts the PPV from about 15% to about 82%.",
+      "points": [
+        "Verdict: true",
+        "Higher base rate: more true positives",
+        "And fewer people without the condition to produce false positives",
+        "So a larger share of positives are true (gives or sketches a numeric example)"
+      ],
+      "source": "notes.md#base-rates"
+    }
+  ]
+}

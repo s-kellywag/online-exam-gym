@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "items": [
+    {
+      "id": "essay.sampling.1",
+      "type": "essay",
+      "topic": "sampling",
+      "stem": "Explain why the way a sample is chosen matters more than how large it is.",
+      "model": "The selection method decides whether the estimate is aimed at the right target. Random selection gives every member the same chance of inclusion, so the sample is a fair miniature of the population and its error is only chance, which we can measure. Size only reduces that chance error, by 1/√n; it cannot remove a systematic error from a biased method, so a big biased sample is precisely wrong.",
+      "points": [
+        "Random selection makes the sample representative on average",
+        "With random selection the remaining error is chance and can be quantified",
+        "Size reduces only sampling variability (in proportion to 1/√n)",
+        "Size does not remove bias from a flawed selection method",
+        "A large biased sample gives a precise but wrong estimate"
+      ],
+      "source": "notes.md#sampling"
+    },
+    {
+      "id": "essay.bias.1",
+      "type": "essay",
+      "topic": "bias",
+      "stem": "Explain nonresponse bias, and why a low response rate is a warning sign but not proof of bias.",
+      "model": "Nonresponse bias arises when the people who answer differ, in what is being measured, from those who do not, so the respondents misrepresent the population. A low response rate raises the risk because more of the sample is missing, but it causes bias only if responding is related to the answer: if mostly unhappy customers answer a satisfaction survey, it understates satisfaction; if responding is unrelated, the estimate can still be fair.",
+      "points": [
+        "Defines nonresponse bias: respondents differ from nonrespondents on the variable measured",
+        "The bias exists only if responding is related to the answer",
+        "A low rate raises the risk because more of the sample is missing",
+        "Gives an example of a link between responding and the answer"
+      ],
+      "source": "notes.md#bias"
+    },
+    {
+      "id": "essay.ci.1",
+      "type": "essay",
+      "topic": "confidence-intervals",
+      "stem": "Explain what \"95% confidence\" means for a confidence interval, and one thing it does not mean.",
+      "model": "It is a property of the method: if we drew many samples and built an interval from each, about 95% of those intervals would contain the true parameter. Any single computed interval either contains it or not. It does not mean that 95% of individual observations lie inside the interval, and it does not cover bias: the margin reflects sampling variability only.",
+      "points": [
+        "95% describes the long-run success rate of the method across repeated samples",
+        "A single computed interval either contains the parameter or not",
+        "Names a misreading: not 95% of individuals, or not protection against bias",
+        "The margin of error reflects sampling variability"
+      ],
+      "source": "notes.md#confidence-intervals"
+    },
+    {
+      "id": "essay.tests.1",
+      "type": "essay",
+      "topic": "hypothesis-tests",
+      "stem": "Explain the trade-off between Type I and Type II errors when choosing a significance level.",
+      "model": "A Type I error rejects a true null (a false alarm) and happens with probability α; a Type II error misses a real effect. Lowering α makes false alarms rarer but demands stronger evidence, so real effects are missed more often: power falls. With a fixed sample, you choose which error is more costly; only more data, or a larger true effect, reduces both.",
+      "points": [
+        "Defines Type I error (rejecting a true H₀), probability α",
+        "Defines Type II error (failing to reject a false H₀)",
+        "Lowering α reduces Type I errors but lowers power (more Type II errors)",
+        "The choice depends on which error is more costly",
+        "A larger sample can reduce both"
+      ],
+      "source": "notes.md#hypothesis-tests"
+    },
+    {
+      "id": "essay.tests.2",
+      "type": "essay",
+      "topic": "hypothesis-tests",
+      "stem": "Explain what a p-value measures, and give two things it does not measure.",
+      "model": "A p-value is the probability, assuming the null hypothesis is true, of data at least as extreme as those observed: a small value means the data would be surprising under H₀. It is not the probability that H₀ is true, because that reverses the conditional, and it is not the size or importance of an effect, since huge samples make tiny effects significant.",
+      "points": [
+        "Probability of data at least as extreme, assuming H₀ is true",
+        "Small p means data surprising under H₀",
+        "Not the probability that H₀ is true (reversed conditional)",
+        "Not the size or practical importance of the effect"
+      ],
+      "source": "notes.md#hypothesis-tests"
+    },
+    {
+      "id": "essay.correlation.1",
+      "type": "essay",
+      "topic": "correlation",
+      "stem": "Explain why a randomized experiment can support a causal claim when an observational study of the same question usually cannot.",
+      "model": "In an observational study people choose their own exposure, so anything linked to that choice, a confounder, can also drive the outcome, and the association may not be causal. In a randomized experiment chance assigns the treatment, which balances confounders, measured or not, between groups on average, so a difference in outcomes can be attributed to the treatment. Adjustment handles only the confounders that were measured.",
+      "points": [
+        "In observational studies, people select their own exposure",
+        "Confounders linked to that choice can explain the outcome",
+        "Randomization balances confounders between groups on average",
+        "Including unmeasured confounders, unlike statistical adjustment",
+        "So the outcome difference can be attributed to the treatment"
+      ],
+      "source": "notes.md#correlation-and-causation"
+    },
+    {
+      "id": "essay.base-rates.1",
+      "type": "essay",
+      "topic": "base-rates",
+      "stem": "Explain the difference between a test's sensitivity and its positive predictive value, and why a person who tests positive should care about the second.",
+      "model": "Sensitivity is P(positive | condition): the share of true cases the test catches. PPV is P(condition | positive): the share of positives that are real. A person with a positive result wants the PPV, which depends on the base rate: when the condition is rare, false positives from the large healthy group can outnumber true positives, so even a sensitive test can give a low PPV.",
+      "points": [
+        "Sensitivity = P(positive | condition)",
+        "PPV = P(condition | positive)",
+        "The person who tested positive needs the PPV",
+        "PPV depends on the base rate",
+        "With a rare condition, false positives can dominate"
+      ],
+      "source": "notes.md#base-rates"
+    }
+  ]
+}

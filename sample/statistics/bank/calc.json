@@ -1,0 +1,169 @@
+{
+  "schema": 1,
+  "items": [
+    {
+      "id": "calc.sampling.1",
+      "type": "calc",
+      "topic": "sampling",
+      "stem": "A random sample of 250 households gives a standard error of 4 for the mean monthly energy bill. How many households would you need for a standard error of 2? Give the number of households, then one line on what this shows.",
+      "answer": 1000,
+      "tolerance": 0,
+      "unit": "households",
+      "model": "1,000 households. The standard error is σ/√n, so halving it needs √n to double, so n must be 4 × 250 = 1,000. Interpretation: precision grows only with the square root of the sample size, so each extra unit of precision costs more and more data.",
+      "points": [
+        "Uses standard error = σ/√n",
+        "Halving the standard error requires four times the sample",
+        "Interprets: precision grows with the square root of n"
+      ],
+      "source": "notes.md#sampling"
+    },
+    {
+      "id": "calc.sampling.2",
+      "type": "calc",
+      "topic": "sampling",
+      "stem": "A town is 60% urban and 40% rural. You draw a proportionate stratified sample of 500 residents. How many rural residents are in the sample? Then say in one line why stratifying helps.",
+      "answer": 200,
+      "tolerance": 0,
+      "unit": "residents",
+      "model": "200 rural residents: 40% of 500. Interpretation: stratifying guarantees each group appears in its true proportion, so a chance shortfall of rural residents cannot distort the estimate, which usually makes it more precise than a simple random sample of the same size.",
+      "points": [
+        "Allocates in proportion: 0.40 × 500",
+        "Stratifying guarantees each group is represented",
+        "Usually more precise than a simple random sample of the same size"
+      ],
+      "source": "notes.md#sampling"
+    },
+    {
+      "id": "calc.ci.1",
+      "type": "calc",
+      "topic": "confidence-intervals",
+      "stem": "A random sample of 144 delivery times has a standard deviation of 12 minutes. What is the margin of error, in minutes, for a 95% confidence interval for the mean? Then say in one line what it does not cover.",
+      "answer": 1.96,
+      "tolerance": 0.01,
+      "unit": "minutes",
+      "model": "1.96 minutes. Standard error = 12/√144 = 1; margin = 1.96 × 1 = 1.96. Interpretation: this margin reflects sampling variability only; if the deliveries sampled were not representative (for example, only weekday ones), the error could be larger.",
+      "points": [
+        "Standard error = s/√n = 12/12 = 1",
+        "Margin = 1.96 × standard error",
+        "Interprets: the margin covers sampling variability, not bias"
+      ],
+      "source": "notes.md#confidence-intervals"
+    },
+    {
+      "id": "calc.ci.2",
+      "type": "calc",
+      "topic": "confidence-intervals",
+      "stem": "In a random sample of 600 voters, 40% support a proposal. What is the 95% margin of error, in percentage points? Then interpret the interval in one line.",
+      "answer": 3.92,
+      "tolerance": 0.05,
+      "unit": "percentage points",
+      "model": "About 3.92 points. Standard error = √(0.4 × 0.6/600) = √0.0004 = 0.02; margin = 1.96 × 0.02 = 0.0392. Interpretation: the 95% interval is about 36.1% to 43.9%, built by a method that captures the true share in 95% of samples; 50% lies well outside it, so the data do not support a majority.",
+      "points": [
+        "Standard error = √(p̂(1 − p̂)/n) = 0.02",
+        "Margin = 1.96 × 0.02, about 3.9 points",
+        "States the interval (about 36% to 44%)",
+        "Interprets confidence as a property of the method"
+      ],
+      "source": "notes.md#confidence-intervals"
+    },
+    {
+      "id": "calc.ci.3",
+      "type": "calc",
+      "topic": "confidence-intervals",
+      "stem": "A random sample of 100 sessions on a learning app has a mean length of 58 minutes and a standard deviation of 20 minutes. What is the upper limit of the 95% confidence interval for the mean, in minutes? Then interpret the interval in one line.",
+      "answer": 61.92,
+      "tolerance": 0.05,
+      "unit": "minutes",
+      "model": "61.92 minutes. Standard error = 20/√100 = 2; margin = 1.96 × 2 = 3.92; interval 54.08 to 61.92. Interpretation: plausible values for the mean session length run from about 54 to 62 minutes; individual sessions vary much more than that.",
+      "points": [
+        "Standard error = 20/10 = 2",
+        "Margin = 1.96 × 2 = 3.92",
+        "Interval is 54.08 to 61.92",
+        "Interprets it as a range for the mean, not for individual sessions"
+      ],
+      "source": "notes.md#confidence-intervals"
+    },
+    {
+      "id": "calc.tests.1",
+      "type": "calc",
+      "topic": "hypothesis-tests",
+      "stem": "A sample of 225 bags of flour has a mean weight of 1,003 grams with a standard deviation of 15 grams. The label says 1,000 grams. Compute the z statistic for H₀: μ = 1,000. Then say in one line what it means.",
+      "answer": 3,
+      "tolerance": 0.01,
+      "model": "z = 3.0. Standard error = 15/√225 = 1, so z = (1,003 − 1,000)/1 = 3. Interpretation: the sample mean is 3 standard errors above 1,000 grams, which would be very unlikely if H₀ were true (two-sided p ≈ 0.003), so we reject H₀ at α = 0.05; the 3-gram difference may still be too small to matter.",
+      "points": [
+        "Standard error = 15/15 = 1",
+        "z = (x̄ − μ₀)/standard error = 3",
+        "Interprets: data very unlikely under H₀, so reject at 5%",
+        "Notes statistical versus practical significance"
+      ],
+      "source": "notes.md#hypothesis-tests"
+    },
+    {
+      "id": "calc.tests.2",
+      "type": "calc",
+      "topic": "hypothesis-tests",
+      "stem": "A team runs 40 independent tests at α = 0.05, and in every one the null hypothesis is true. How many \"significant\" results should they expect? Then say in one line what this means for reporting.",
+      "answer": 2,
+      "tolerance": 0,
+      "unit": "results",
+      "model": "2 results: 40 × 0.05. Interpretation: each test of a true null has a 5% false-alarm rate, so searching many comparisons will turn up significant results by chance; reporting only those is misleading unless the number of tests is disclosed and the findings are replicated.",
+      "points": [
+        "Expected false positives = number of tests × α",
+        "Each test has a 5% false-alarm rate under H₀",
+        "Reporting only significant results misleads (multiple comparisons)"
+      ],
+      "source": "notes.md#hypothesis-tests"
+    },
+    {
+      "id": "calc.correlation.1",
+      "type": "calc",
+      "topic": "correlation",
+      "stem": "Study hours and exam scores have a correlation of r = 0.6. What percentage of the variation in scores does a straight-line fit on study hours account for? Then say in one line what this does not tell you.",
+      "answer": 36,
+      "tolerance": 0,
+      "unit": "%",
+      "model": "36%: r² = 0.6² = 0.36. Interpretation: the line accounts for about a third of the variation in scores, not 60%; and even a strong association does not show that extra study causes higher scores, since motivated students may both study more and score higher.",
+      "points": [
+        "r² = 0.36",
+        "Not 60%: the share explained is r², not r",
+        "Association does not establish causation (names a possible confounder)"
+      ],
+      "source": "notes.md#correlation-and-causation"
+    },
+    {
+      "id": "calc.base-rates.1",
+      "type": "calc",
+      "topic": "base-rates",
+      "stem": "A condition affects 2% of people. A test has 95% sensitivity and 90% specificity. What percentage of people who test positive have the condition? Give one decimal place, then interpret in one line.",
+      "answer": 16.2,
+      "tolerance": 0.3,
+      "unit": "%",
+      "model": "About 16.2%. Out of 10,000 people, 200 have the condition and 190 test positive; of the 9,800 without it, 10% (980) test positive. PPV = 190/1,170 ≈ 16.2%. Interpretation: because the condition is rare, most positives are false alarms, so a positive result calls for confirmation.",
+      "points": [
+        "True positives: 0.95 × 200 = 190",
+        "False positives: 0.10 × 9,800 = 980",
+        "PPV = 190/1,170",
+        "Interprets: most positives are false because the base rate is low"
+      ],
+      "source": "notes.md#base-rates"
+    },
+    {
+      "id": "calc.base-rates.2",
+      "type": "calc",
+      "topic": "base-rates",
+      "stem": "Of 100,000 card payments, 0.1% are fraudulent. A filter catches 80% of fraudulent payments and wrongly flags 2% of honest ones. What percentage of flagged payments are actually fraudulent? Give two decimal places, then interpret in one line.",
+      "answer": 3.85,
+      "tolerance": 0.1,
+      "unit": "%",
+      "model": "About 3.85%. There are 100 fraudulent payments, of which 80 are flagged; of 99,900 honest ones, 2% (1,998) are flagged. Share fraudulent = 80/2,078 ≈ 3.85%. Interpretation: with a rare target, a small false-alarm rate on the huge honest group swamps the real catches.",
+      "points": [
+        "Fraud caught: 0.8 × 100 = 80",
+        "False flags: 0.02 × 99,900 = 1,998",
+        "Share = 80/2,078",
+        "Interprets: rare target means false alarms dominate"
+      ],
+      "source": "notes.md#base-rates"
+    }
+  ]
+}
