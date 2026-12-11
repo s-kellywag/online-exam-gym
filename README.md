@@ -31,7 +31,7 @@ git clone <this repo> online-exam-gym
 cd online-exam-gym
 npm ci
 npm run build
-npm start            # http://localhost:3000
+npm start            # http://localhost:3000 (PORT=3001 npm start if 3000 is taken)
 ```
 
 That runs the sample statistics bank in **self-mark mode**: after each answer you press **Check**, read

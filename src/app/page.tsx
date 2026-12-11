@@ -112,7 +112,7 @@ export default async function Home() {
                     {s.kind === "mock" ? "Mock" : `Drill: ${s.topic ? topicNames[s.topic] : "all topics"}`}
                   </Link>
                   <span className="font-mono text-xs text-[#5B6478]">
-                    {formatDay(s.startedAt.slice(0, 10))} · {s.itemIds.length} questions
+                    {formatDay(today(Date.parse(s.startedAt)))} · {s.itemIds.length} questions
                   </span>
                   {s.results ? (
                     <>
