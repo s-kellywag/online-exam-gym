@@ -1,5 +1,7 @@
 # Online Exam Gym
 
+> **About this repo:** a de-identified, generally adoptable version of a trainer built for its author's own online exams. Course notes, exam papers and school material are replaced with a sample statistics subject written from scratch, and the exam format and subject are configurable so anyone can adopt it with their own notes.
+
 Turn your own notes into timed, marked practice for exams with short written answers. You give it your
 notes and an exam format; it gives you a bank of questions in four types (true / false / uncertain,
 quote analysis, short essay, calculation), each with a model answer and marking points. You practice in
